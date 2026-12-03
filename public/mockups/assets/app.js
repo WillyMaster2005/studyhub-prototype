@@ -177,6 +177,33 @@
     });
   });
 
+  /* ---------- Comparación claro / oscuro (caso de estudio) ---------- */
+  const themeShell = $("[data-theme-shell]");
+  if (themeShell) {
+    const themeButtons = $$("[data-theme-set]", themeShell);
+    const themeLabels = $$("[data-theme-label]", themeShell);
+    const themeStatus = $("[data-theme-status]", themeShell);
+
+    const setTheme = (theme) => {
+      const dark = theme === "dark";
+      themeShell.classList.toggle("theme-dark", dark);
+      themeButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-set") === theme));
+      });
+      themeLabels.forEach((label) => {
+        label.textContent = dark ? "Oscuro" : "Claro";
+      });
+      if (themeStatus) {
+        themeStatus.textContent = dark ? "Vista previa en tema oscuro." : "Vista previa en tema claro.";
+      }
+    };
+
+    themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.getAttribute("data-theme-set")));
+    });
+    setTheme("light");
+  }
+
   /* ---------- Avisos flotantes ---------- */
   let toastRegion = $(".toast-region");
   if (!toastRegion) {

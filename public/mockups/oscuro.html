@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Caso de estudio de modo oscuro para StudyHUB: tokens, contraste medido, panel y simulador en contexto, sin alterar las pantallas claras.">
+  <title>Modo oscuro — StudyHUB</title>
+  <link rel="icon" type="image/webp" href="../icon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="doc-top">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <img src="../icon.webp" alt="Isotipo de StudyHUB" width="28" height="28">
+      <span>
+        <span class="brand-name">StudyHUB</span>
+        <span class="brand-sub">Caso de estudio</span>
+      </span>
+    </a>
+    <nav aria-label="Enlaces del prototipo">
+      <a href="index.html">Mapa</a>
+      <a href="sistema.html">Sistema</a>
+      <a href="dashboard.html">Panel</a>
+      <a href="oscuro.html" aria-current="page" style="color:var(--ink);font-weight:600">Oscuro</a>
+      <a href="acceso.html">Acceso</a>
+    </nav>
+  </header>
+
+  <section class="doc-hero is-dark theme-dark">
+    <div class="doc-hero-inner doc-hero-brand">
+      <div class="min-w-0">
+        <h1>El mismo sistema, de noche.</h1>
+        <p>StudyHUB se diseñó en claro. Este caso de estudio comprueba si la misma densidad, tipografía y jerarquía resisten una superficie oscura sin convertirse en otra interfaz. No es un tema global: es una pieza aislada para decidir con evidencia.</p>
+        <div class="flex items-center gap-2 wrap mt-4">
+          <a class="btn btn-primary" href="#vistas">Comparar claro y oscuro</a>
+          <a class="btn btn-secondary" href="sistema.html">Volver al sistema</a>
+        </div>
+      </div>
+      <span class="brandmark">
+        <img src="../logo.webp" alt="Logotipo completo de StudyHUB" width="190" height="190">
+      </span>
+    </div>
+  </section>
+
+  <div class="doc-body">
+    <div class="doc-grid">
+      <nav class="doc-nav" aria-label="Contenido de esta página">
+        <a href="#alcance">Alcance</a>
+        <a href="#vistas">Claro y oscuro</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#contraste">Contraste</a>
+        <a href="#limites">Límites</a>
+      </nav>
+
+      <div class="doc-content">
+        <section class="doc-section" id="alcance">
+          <h2>Un caso de estudio, no un interruptor global</h2>
+          <p class="lede">El modo oscuro se evalúa en una pieza aparte. Las once pantallas claras siguen siendo la referencia y no cambian: aquí se comprueba si el mismo sistema de componentes resiste una superficie nocturna sin perder jerarquía, estados ni legibilidad.</p>
+
+          <div class="grid-2 mt-4">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Qué se prueba</h3>
+              </div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Superficie</span><span class="v">Fondo azul-negro, no negro puro</span></div>
+                <div class="spec-row"><span class="k">Tinta</span><span class="v">Cuatro niveles; el cuarto no lleva información esencial</span></div>
+                <div class="spec-row"><span class="k">Estados</span><span class="v">Familias propias, no inversión automática del claro</span></div>
+                <div class="spec-row"><span class="k">Contraste</span><span class="v">Medido par por par, no estimado</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Qué no se toca</h3>
+              </div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Navegación</span><span class="v">Misma barra lateral y misma topbar</span></div>
+                <div class="spec-row"><span class="k">Densidad</span><span class="v">13–14 px · bordes de 1 px · radios 6/8/12</span></div>
+                <div class="spec-row"><span class="k">Datos</span><span class="v">Mismas fórmulas, pesos y validaciones</span></div>
+                <div class="spec-row"><span class="k">Alcance</span><span class="v">Las once pantallas claras siguen intactas</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice-info mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-info"></use></svg>
+            <span><strong>Si el estudio se aprueba,</strong> el interruptor viviría en Ajustes, recordaría la preferencia y respetaría <span class="mono">prefers-color-scheme</span>. Este documento no implementa esa persistencia: solo demuestra el tema.</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="vistas">
+          <h2>Claro y oscuro, mismo sistema</h2>
+          <p class="lede">El interruptor cambia solo los tokens del marco de vista previa. La estructura, los componentes y los datos son idénticos; si algo se rompe al cambiar de tema, el problema es del componente, no del color.</p>
+
+          <div class="preview-shell mt-4" data-theme-shell>
+            <div class="preview-toolbar">
+              <div>
+                <div class="preview-toolbar-title">Vistas del sistema</div>
+                <div class="preview-toolbar-sub">Datos de demostración · lunes 30 de noviembre de 2026</div>
+              </div>
+              <div class="segmented" role="group" aria-label="Tema de la vista previa">
+                <button type="button" data-theme-set="light" aria-pressed="true">Claro</button>
+                <button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+              </div>
+              <span class="sr-only" data-theme-status aria-live="polite">Vista previa en tema claro.</span>
+            </div>
+
+            <div class="preview-stack">
+              <figure class="preview">
+                <div class="preview-chrome">
+                  <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="preview-url">studyhub / panel-central</span>
+                  <span class="badge" data-theme-label>Claro</span>
+                </div>
+                <div class="preview-screen">
+                  <div class="preview-rail" aria-hidden="true">
+                    <img src="../icon.webp" alt="" width="24" height="24">
+                    <span class="is-active"><svg class="icon"><use href="assets/icons.svg#i-home"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-book"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-calendar"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-calculator"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-folder"></use></svg></span>
+                  </div>
+                  <div class="preview-main">
+                    <div class="preview-top">
+                      <span class="preview-top-title">Panel central</span>
+                      <span class="status-line" style="font-size:9.5px"><span class="dot dot-ok"></span>3 asignaturas</span>
+                    </div>
+                    <div class="preview-page">
+                      <div class="preview-head">
+                        <div>
+                          <h4>Resumen del flujo de estudio</h4>
+                          <p>Lunes 30 nov 2026 · Periodo 2026-II</p>
+                        </div>
+                        <span class="badge badge-ok">Al día</span>
+                      </div>
+
+                      <div class="preview-metrics">
+                        <div class="preview-metric">
+                          <span class="plabel">Micrometas de hoy</span>
+                          <div class="pvalue">1 / 3</div>
+                          <span class="pnote">90 min planificados</span>
+                        </div>
+                        <div class="preview-metric">
+                          <span class="plabel">Próxima evaluación</span>
+                          <div class="pvalue is-text">Parcial 3 · Cálculo II</div>
+                          <span class="pnote"><span class="badge badge-warn">Vie 4 dic</span> 40% de la nota</span>
+                        </div>
+                        <div class="preview-metric">
+                          <span class="plabel">Atención prioritaria</span>
+                          <div class="pvalue is-text">Física I</div>
+                          <span class="pnote">Necesitas <span class="mono">8.29</span> en el 35%</span>
+                        </div>
+                      </div>
+
+                      <div class="preview-grid">
+                        <div class="preview-panel">
+                          <div class="preview-panel-head"><span>Plan de hoy</span><span class="mono" style="font-weight:400;color:var(--ink-3)">90 min</span></div>
+                          <div class="preview-list">
+                            <div class="preview-row">
+                              <span class="preview-check is-done"></span>
+                              <span><span class="t">Repasar teorema de Fubini</span><span class="m">Cálculo II · 25 min · Completada</span></span>
+                            </div>
+                            <div class="preview-row">
+                              <span class="preview-check"></span>
+                              <span><span class="t">Resolver guía de cinemática</span><span class="m">Física I · 45 min · En progreso</span></span>
+                            </div>
+                            <div class="preview-row">
+                              <span class="preview-check"></span>
+                              <span><span class="t">Esquematizar rotaciones AVL</span><span class="m">Estructuras · 20 min · Pendiente</span></span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="preview-panel">
+                          <div class="preview-panel-head"><span>Estado por asignatura</span><span class="mono" style="font-weight:400;color:var(--ink-3)">Meta 6.00</span></div>
+                          <div class="preview-subject"><span class="nm">Cálculo II</span><span class="gr">4.58</span><span class="badge badge-ok">Seguro</span></div>
+                          <div class="preview-subject"><span class="nm">Física I</span><span class="gr">3.10</span><span class="badge badge-warn">Crítico</span></div>
+                          <div class="preview-subject"><span class="nm">Estructuras</span><span class="gr">6.30</span><span class="badge badge-ok">Aprobada</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>Panel central con la densidad intacta: tres métricas, plan del día y estado por asignatura.</figcaption>
+              </figure>
+
+              <figure class="preview">
+                <div class="preview-chrome">
+                  <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="preview-url">studyhub / simulador</span>
+                  <span class="badge" data-theme-label>Claro</span>
+                </div>
+                <div class="preview-screen">
+                  <div class="preview-rail" aria-hidden="true">
+                    <img src="../icon.webp" alt="" width="24" height="24">
+                    <span><svg class="icon"><use href="assets/icons.svg#i-home"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-book"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-calendar"></use></svg></span>
+                    <span class="is-active"><svg class="icon"><use href="assets/icons.svg#i-calculator"></use></svg></span>
+                    <span><svg class="icon"><use href="assets/icons.svg#i-folder"></use></svg></span>
+                  </div>
+                  <div class="preview-main">
+                    <div class="preview-top">
+                      <span class="preview-top-title">Simulador de notas</span>
+                      <span class="status-line" style="font-size:9.5px"><span class="dot dot-ok"></span>Margen seguro</span>
+                    </div>
+                    <div class="preview-page">
+                      <div class="preview-head">
+                        <div>
+                          <h4>Proyección de notas</h4>
+                          <p>Cálculo II · MAT-202 · meta 6.00</p>
+                        </div>
+                        <span class="badge">Pesos 100%</span>
+                      </div>
+
+                      <div class="preview-metrics is-four">
+                        <div class="preview-metric">
+                          <span class="plabel">Nota actual</span>
+                          <div class="pvalue">4.58</div>
+                          <span class="pnote">60% evaluado</span>
+                        </div>
+                        <div class="preview-metric">
+                          <span class="plabel">Proyectada</span>
+                          <div class="pvalue is-accent">4.58</div>
+                          <span class="pnote">Sin simulaciones</span>
+                        </div>
+                        <div class="preview-metric">
+                          <span class="plabel">Requerido</span>
+                          <div class="pvalue">3.56</div>
+                          <span class="pnote">En el 40% pendiente</span>
+                        </div>
+                        <div class="preview-metric">
+                          <span class="plabel">Peso sin resolver</span>
+                          <div class="pvalue">40%</div>
+                          <span class="pnote">Una evaluación</span>
+                        </div>
+                      </div>
+
+                      <div class="preview-grid">
+                        <div class="preview-panel">
+                          <div class="preview-panel-head"><span>Evaluaciones y notas</span><span class="badge badge-ok">Pesos 100%</span></div>
+                          <div class="preview-evals">
+                            <div class="preview-eval"><span class="nm">Parcial 1 <span class="badge badge-ok">Real</span></span><span class="w">25%</span><span class="g">8.50</span></div>
+                            <div class="preview-eval"><span class="nm">Parcial 2 <span class="badge badge-ok">Real</span></span><span class="w">35%</span><span class="g">7.00</span></div>
+                            <div class="preview-eval"><span class="nm">Parcial 3 <span class="badge badge-warn">Pendiente</span></span><span class="w">40%</span><span class="g">—</span></div>
+                          </div>
+                          <div class="preview-bar" aria-hidden="true"><span class="real" style="width:60%"></span><span class="pending" style="width:40%"></span></div>
+                          <div class="preview-legend">Nota real 60% · Pendiente 40%</div>
+                        </div>
+
+                        <div class="preview-panel">
+                          <div class="preview-panel-head"><span>Diagnóstico</span><span class="badge badge-ok">Alcanzable</span></div>
+                          <div class="preview-diag">
+                            <div class="l">Resultado</div>
+                            <div class="t">Alcanzable</div>
+                            <div class="x">Necesitas al menos 3.56 en el 40% pendiente para llegar a 6.00.</div>
+                          </div>
+                          <div class="preview-formula">
+                            C_actual = 457.50 / 100 = <strong>4.58</strong><br>
+                            n̄_req = (100 · 6.00 − 457.50) / 40 = <strong>3.56</strong>
+                          </div>
+                          <div class="preview-legend">Las notas reales y las simuladas se muestran por separado.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>Simulador con datos reales: la nota pendiente no se inventa. Las fórmulas conservan la misma jerarquía que en claro.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="notice notice-info mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg>
+            <span><strong>Qué observar.</strong> Al cambiar de tema, la estructura no se mueve. Lo que cambia es la superficie, la tinta y la familia de estados. Si un borde desaparece o una cifra pierde jerarquía, el token está mal, no el tema.</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="tokens">
+          <h2>Tokens del tema oscuro</h2>
+          <p class="lede">Un conjunto cerrado de valores agrupados por función. Los componentes no inventan colores: si un valor no está aquí, no debería usarse. El tablero se muestra sobre la superficie a la que pertenece.</p>
+
+          <div class="token-board theme-dark mt-4">
+            <div class="token-group">
+              <h3>Superficies y líneas</h3>
+              <div class="token-grid">
+                <div class="token-item">
+                  <span class="token-chip" style="background:#0a0e13"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Fondo <span class="token-code">--bg · #0a0e13</span></span>
+                    <span class="token-use">Fondo de la aplicación</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#111820"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Superficie <span class="token-code">--surface · #111820</span></span>
+                    <span class="token-use">Paneles, barras y tarjetas</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#18212b"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Superficie 2 <span class="token-code">--surface-2 · #18212b</span></span>
+                    <span class="token-use">Filas, cabeceras y controles</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#22303d"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Superficie 3 <span class="token-code">--surface-3 · #22303d</span></span>
+                    <span class="token-use">Estado activo y pistas</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#263240"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Línea <span class="token-code">--line · #263240</span></span>
+                    <span class="token-use">Bordes de 1 px</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#1b2531"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Línea suave <span class="token-code">--line-soft · #1b2531</span></span>
+                    <span class="token-use">Separadores internos</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#33455a"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Línea fuerte <span class="token-code">--line-strong · #33455a</span></span>
+                    <span class="token-use">Bordes de controles</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="token-group">
+              <h3>Tinta</h3>
+              <div class="token-grid">
+                <div class="token-item">
+                  <span class="token-chip" style="background:#e8eef6"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Tinta <span class="token-code">--ink · #e8eef6</span></span>
+                    <span class="token-use">Texto principal y cifras</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#b9c6d5"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Tinta 2 <span class="token-code">--ink-2 · #b9c6d5</span></span>
+                    <span class="token-use">Texto secundario</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#93a3b5"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Tinta 3 <span class="token-code">--ink-3 · #93a3b5</span></span>
+                    <span class="token-use">Metadatos y etiquetas</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#7c8c9f"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Tinta 4 <span class="token-code">--ink-4 · #7c8c9f</span></span>
+                    <span class="token-use">Texto no esencial y placeholder</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="token-group">
+              <h3>Acento y acción</h3>
+              <div class="token-grid">
+                <div class="token-item">
+                  <span class="token-chip" style="background:#7aa2ff"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Acento <span class="token-code">--accent · #7aa2ff</span></span>
+                    <span class="token-use">Foco, enlaces y acción primaria</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#a8c1ff"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Acento tinta <span class="token-code">--accent-ink · #a8c1ff</span></span>
+                    <span class="token-use">Enlaces y badges informativos</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#16233d"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Acento suave <span class="token-code">--accent-soft · #16233d</span></span>
+                    <span class="token-use">Fondo de simulación</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#29406b"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Acento línea <span class="token-code">--accent-line · #29406b</span></span>
+                    <span class="token-use">Borde de simulación</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#07101f"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Sobre acento <span class="token-code">--on-accent · #07101f</span></span>
+                    <span class="token-use">Texto sobre acción primaria</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="token-group">
+              <h3>Estados</h3>
+              <div class="token-grid">
+                <div class="token-item">
+                  <span class="token-chip" style="background:#5fd39b"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Éxito <span class="token-code">--ok · #5fd39b</span></span>
+                    <span class="token-use">Texto de éxito</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#10261d"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Éxito suave <span class="token-code">--ok-soft · #10261d</span></span>
+                    <span class="token-use">Fondo de éxito</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#f0c26a"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Advertencia <span class="token-code">--warn · #f0c26a</span></span>
+                    <span class="token-use">Texto de advertencia</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#2a2112"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Advertencia suave <span class="token-code">--warn-soft · #2a2112</span></span>
+                    <span class="token-use">Fondo de advertencia</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#ff8c80"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Peligro <span class="token-code">--danger · #ff8c80</span></span>
+                    <span class="token-use">Texto de error</span>
+                  </span>
+                </div>
+                <div class="token-item">
+                  <span class="token-chip" style="background:#2c1716"></span>
+                  <span class="token-meta">
+                    <span class="token-name">Peligro suave <span class="token-code">--danger-soft · #2c1716</span></span>
+                    <span class="token-use">Fondo de error</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="contraste">
+          <h2>Contraste medido, no estimado</h2>
+          <p class="lede">Cada par texto/fondo se calculó con la fórmula de luminancia relativa de WCAG 2.2. Los ratios se midieron sobre <span class="mono">--surface #111820</span>; los estados, sobre su propio fondo suave.</p>
+
+          <div class="panel theme-dark mt-4">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Combinación</th>
+                    <th scope="col">Muestra</th>
+                    <th scope="col">Ratio</th>
+                    <th scope="col">Nivel</th>
+                    <th scope="col">Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">Tinta / superficie</td>
+                    <td><span class="contrast-sample" style="background:#111820;color:#e8eef6">Aa</span></td>
+                    <td class="num strong">15.31:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Texto principal y cifras</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Tinta 2 / superficie</td>
+                    <td><span class="contrast-sample" style="background:#111820;color:#b9c6d5">Aa</span></td>
+                    <td class="num strong">10.30:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Texto secundario y ayudas</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Tinta 3 / superficie</td>
+                    <td><span class="contrast-sample" style="background:#111820;color:#93a3b5">Aa</span></td>
+                    <td class="num strong">6.93:1</td>
+                    <td><span class="badge badge-ok">AA</span></td>
+                    <td class="sub">Metadatos y etiquetas</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Tinta 4 / superficie</td>
+                    <td><span class="contrast-sample" style="background:#111820;color:#7c8c9f">Aa</span></td>
+                    <td class="num strong">5.20:1</td>
+                    <td><span class="badge badge-ok">AA</span></td>
+                    <td class="sub">Texto no esencial</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Acento / superficie</td>
+                    <td><span class="contrast-sample" style="background:#111820;color:#7aa2ff">Aa</span></td>
+                    <td class="num strong">7.18:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Enlaces y foco</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Acento tinta / acento suave</td>
+                    <td><span class="contrast-sample" style="background:#16233d;color:#a8c1ff">Aa</span></td>
+                    <td class="num strong">8.75:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Badge informativo y simulación</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Éxito / éxito suave</td>
+                    <td><span class="contrast-sample" style="background:#10261d;color:#5fd39b">Aa</span></td>
+                    <td class="num strong">8.56:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Margen seguro y confirmaciones</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Advertencia / advertencia suave</td>
+                    <td><span class="contrast-sample" style="background:#2a2112;color:#f0c26a">Aa</span></td>
+                    <td class="num strong">9.53:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Margen crítico y pendientes</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Peligro / peligro suave</td>
+                    <td><span class="contrast-sample" style="background:#2c1716;color:#ff8c80">Aa</span></td>
+                    <td class="num strong">7.50:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Errores y pesos inválidos</td>
+                  </tr>
+                  <tr>
+                    <td class="strong">Sobre acento / acento</td>
+                    <td><span class="contrast-sample" style="background:#7aa2ff;color:#07101f">Aa</span></td>
+                    <td class="num strong">7.65:1</td>
+                    <td><span class="badge badge-ok">AAA</span></td>
+                    <td class="sub">Texto de la acción primaria</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-foot">
+              AA exige 4.5:1 para texto normal y 3:1 para texto grande. AAA exige 7:1. La tinta 4 se reserva para texto no esencial; no se usa en instrucciones, cifras ni estados.
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="limites">
+          <h2>Lo que el tema oscuro no cambia</h2>
+          <p class="lede">Cambiar de tema no cambia las reglas del producto. Estas restricciones siguen vigentes en claro y en oscuro.</p>
+
+          <div class="grid-2 mt-4">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Cálculo y notas</h3>
+              </div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Fórmulas</span><span class="v">C_actual, C_proyectada y n̄_req</span></div>
+                <div class="spec-row"><span class="k">Pesos</span><span class="v">si Σw ≠ 100%, el cálculo se bloquea</span></div>
+                <div class="spec-row"><span class="k">Sin pendientes</span><span class="v">W_U = 0 → no hay nota requerida</span></div>
+                <div class="spec-row"><span class="k">Simulación</span><span class="v">solo entra en C_proyectada</span></div>
+                <div class="spec-row"><span class="k">Nota real</span><span class="v">exige confirmación explícita</span></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Archivos y alcance</h3>
+              </div>
+              <div class="panel-body">
+                <div class="spec-row"><span class="k">Límite</span><span class="v">10 MB por archivo</span></div>
+                <div class="spec-row"><span class="k">Validación</span><span class="v">MIME real, no solo extensión</span></div>
+                <div class="spec-row"><span class="k">Formatos</span><span class="v">PDF, DOCX, XLSX, PPTX, TXT e imágenes</span></div>
+                <div class="spec-row"><span class="k">Conversión</span><span class="v">no hay; el archivo se guarda tal cual</span></div>
+                <div class="spec-row"><span class="k">Integraciones</span><span class="v">sin IA, LMS ni sistemas institucionales</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice-warn mt-4">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-alert"></use></svg>
+            <span><strong>El oscuro no invierte colores.</strong> Redefine superficies, tinta, líneas, estados, foco y scrollbars. Un filtro o una inversión automática rompería la jerarquía y los pares de contraste que este documento verifica.</span>
+          </div>
+
+          <div class="panel mt-4">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Si el estudio se adopta</h3>
+                <p class="panel-sub">Trabajo pendiente antes de convertir esto en un tema real.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="spec-row"><span class="k">Alcance</span><span class="v">interruptor en Ajustes, no en cada pantalla</span></div>
+              <div class="spec-row"><span class="k">Persistencia</span><span class="v">preferencia local y respeto por prefers-color-scheme</span></div>
+              <div class="spec-row"><span class="k">Verificación</span><span class="v">contraste, foco, estados y gráficos en las once pantallas</span></div>
+              <div class="spec-row"><span class="k">Movimiento</span><span class="v">mantener prefers-reduced-motion</span></div>
+            </div>
+            <div class="panel-foot">
+              Este caso de estudio no modifica el tema claro, no guarda preferencias y no se enlaza desde la navegación de la aplicación.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer style="border-top:1px solid var(--line);padding:18px 20px;background:var(--surface)">
+    <div class="doc-hero-inner flex items-center justify-between gap-3 wrap">
+      <span class="small muted">StudyHUB · Caso de estudio de modo oscuro · Noviembre 2026</span>
+      <span class="small muted"><a class="link" href="index.html">Mapa</a> · <a class="link" href="sistema.html">Sistema</a> · <a class="link" href="dashboard.html">Panel</a></span>
+    </div>
+  </footer>
+</body>
+</html>
